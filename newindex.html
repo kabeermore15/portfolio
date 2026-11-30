@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kabeer Prashant More — First-Year CSE Student</title>
+  <meta name="description" content="Portfolio of Kabeer Prashant More — First-Year Computer Science & Engineering Undergraduate. Zonal Winner & National Finalist at STEMPreneur (IIT Delhi), Startup Pitching Winner at YEB (BITS Pilani), YCB Bootcamp (IIT Delhi).">
+  <meta name="theme-color" content="#0c0d0e">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kabeer Prashant More — Portfolio">
+  <meta property="og:description" content="First-Year CSE Undergrad, National Finalist (IIT Delhi), YEB Pitching Winner (BITS Pilani), YCB Bootcamp (IIT Delhi).">
+
+  <!-- Favicon (Minimalist Monogram SVG) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230c0d0e'/><text x='16' y='21' font-family='serif' font-size='16' font-weight='600' fill='%23e2b774' text-anchor='middle'>K</text></svg>">
+
+  <!-- Google Fonts: Instrument Serif + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* --------------------------------------------------------------------------
+       1. Design Tokens & Theme Palettes
+       -------------------------------------------------------------------------- */
+    :root {
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', Menlo, Monaco, Consolas, monospace;
+
+      --transition-fast: 160ms cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-normal: 260ms cubic-bezier(0.16, 1, 0.3, 1);
+
+      --radius-xs: 4px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --radius-full: 9999px;
+
+      --container-max: 1100px;
+      --container-pad: clamp(1.25rem, 4vw, 2.5rem);
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #0c0d0e;
+      --bg-secondary: #141517;
+      --bg-tertiary: #1b1d20;
+      --bg-card: rgba(20, 21, 23, 0.75);
+      --bg-card-hover: rgba(28, 30, 34, 0.9);
+      --bg-translucent: rgba(12, 13, 14, 0.85);
+
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --text-inverse: #09090b;
+
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+
+      --accent: #e2b774;           /* Warm Champagne Gold */
+      --accent-hover: #f1cf98;
+      --accent-muted: rgba(226, 183, 116, 0.12);
+      --accent-border: rgba(226, 183, 116, 0.32);
+
+      --badge-bg: rgba(255, 255, 255, 0.05);
+      --badge-border: rgba(255, 255, 255, 0.1);
+
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 12px 32px -4px rgba(0, 0, 0, 0.5);
+      --shadow-lg: 0 24px 64px -8px rgba(0, 0, 0, 0.7);
+
+      --ambient-top: rgba(226, 183, 116, 0.04);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #faf8f5;
+      --bg-secondary: #f2eee9;
+      --bg-tertiary: #e9e4dc;
+      --bg-card: rgba(255, 255, 255, 0.9);
+      --bg-card-hover: #ffffff;
+      --bg-translucent: rgba(250, 248, 245, 0.9);
+
+      --text-primary: #191817;
+      --text-secondary: #57534e;
+      --text-muted: #857f78;
+      --text-inverse: #ffffff;
+
+      --border-subtle: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.18);
+
+      --accent: #9e6f2c;           /* Rich Bronze Gold */
+      --accent-hover: #81561c;
+      --accent-muted: rgba(158, 111, 44, 0.1);
+      --accent-border: rgba(158, 111, 44, 0.3);
+
+      --badge-bg: rgba(0, 0, 0, 0.04);
+      --badge-border: rgba(0, 0, 0, 0.09);
+
+      --shadow-sm: 0 2px 8px rgba(25, 24, 23, 0.04);
+      --shadow-md: 0 12px 28px -4px rgba(25, 24, 23, 0.07);
+      --shadow-lg: 0 24px 50px -8px rgba(25, 24, 23, 0.12);
+
+      --ambient-top: rgba(158, 111, 44, 0.04);
+    }
+
+    /* --------------------------------------------------------------------------
+       2. Base Reset & Structure
+       -------------------------------------------------------------------------- */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.65;
+      letter-spacing: -0.011em;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color var(--transition-normal), color var(--transition-normal);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--text-inverse);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    ul { list-style: none; }
+
+    .ambient-glow {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100vw;
+      max-width: 1400px;
+      height: 600px;
+      background: radial-gradient(circle at 50% 0%, var(--ambient-top) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 1.5rem;
+      padding: 0.75rem 1.25rem;
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      border-radius: var(--radius-sm);
+      z-index: 9999;
+      font-weight: 600;
+      transition: top var(--transition-fast);
+    }
+    .skip-link:focus { top: 1.5rem; }
+
+    .content-container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: var(--container-pad);
+      padding-right: var(--container-pad);
+      position: relative;
+      z-index: 1;
+    }
+
+    .italic-serif {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .text-accent { color: var(--accent); }
+
+    /* --------------------------------------------------------------------------
+       3. Buttons & Interactive Elements
+       -------------------------------------------------------------------------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.4rem;
+      border-radius: var(--radius-full);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .btn-sm {
+      padding: 0.45rem 1rem;
+      font-size: 0.8125rem;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #121214;
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(226, 183, 116, 0.25);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+    .btn-secondary:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost { color: var(--text-secondary); }
+    .btn-ghost:hover {
+      color: var(--text-primary);
+      background: var(--badge-bg);
+    }
+
+    .btn-block { width: 100%; }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+    .icon-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      transform: scale(1.04);
+    }
+
+    /* --------------------------------------------------------------------------
+       4. Navigation Header
+       -------------------------------------------------------------------------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      background-color: var(--bg-translucent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: all var(--transition-normal);
+    }
+
+    .header-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--container-pad);
+    }
+
+    .brand-monogram {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .monogram-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(145deg, var(--bg-secondary), var(--bg-tertiary));
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-style: italic;
+    }
+
+    .brand-name {
+      font-size: 0.9375rem;
+      color: var(--text-primary);
+      transition: color var(--transition-fast);
+    }
+    .brand-monogram:hover .brand-name { color: var(--accent); }
+
+    .site-nav { display: none; }
+    @media (min-width: 860px) { .site-nav { display: block; } }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .nav-link {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      position: relative;
+      padding: 0.35rem 0;
+      transition: color var(--transition-fast);
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 1.5px;
+      background-color: var(--accent);
+      transition: width var(--transition-fast);
+    }
+    .nav-link:hover, .nav-link.active { color: var(--text-primary); }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .status-indicator {
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-full);
+      background-color: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+    }
+    @media (min-width: 640px) { .status-indicator { display: inline-flex; } }
+
+    .status-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #10b981;
+      animation: pulse-ring 2.4s infinite;
+    }
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    [data-theme="dark"] .sun-icon { display: block; }
+    [data-theme="dark"] .moon-icon { display: none; }
+    [data-theme="light"] .sun-icon { display: none; }
+    [data-theme="light"] .moon-icon { display: block; }
+
+    .header-cta { display: none; }
+    @media (min-width: 640px) { .header-cta { display: inline-flex; } }
+
+    .mobile-menu-toggle {
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+    }
+    @media (min-width: 860px) { .mobile-menu-toggle { display: none; } }
+
+    .hamburger-bar {
+      width: 16px;
+      height: 1.5px;
+      background-color: var(--text-primary);
+    }
+
+    .mobile-nav-drawer {
+      display: none;
+      background-color: var(--bg-primary);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1.5rem var(--container-pad) 2rem;
+    }
+    .mobile-nav-drawer.open { display: block; }
+    .mobile-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* --------------------------------------------------------------------------
+       5. Hero Section
+       -------------------------------------------------------------------------- */
+    .hero-section {
+      padding-top: clamp(3.5rem, 7.5vw, 6rem);
+      padding-bottom: clamp(3.5rem, 7.5vw, 5.5rem);
+    }
+
+    .hero-header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .meta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+    .meta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    .meta-clock {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: var(--badge-bg);
+      padding: 0.3rem 0.65rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--badge-border);
+    }
+
+    .hero-headline {
+      font-size: clamp(2.35rem, 5.2vw, 4.4rem);
+      font-weight: 400;
+      line-height: 1.13;
+      letter-spacing: -0.03em;
+      max-width: 980px;
+      margin-bottom: 1.75rem;
+      color: var(--text-primary);
+    }
+
+    .hero-sublead {
+      font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 780px;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 3.5rem;
+    }
+
+    /* Hero Metrics Bar */
+    .hero-metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      padding: 2rem 2.25rem;
+      background-color: var(--bg-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+    @media (min-width: 860px) {
+      .hero-metrics-bar {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .metric-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .metric-number {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+      line-height: 1;
+      color: var(--text-primary);
+    }
+    .metric-plus {
+      color: var(--accent);
+      font-family: var(--font-sans);
+      font-size: 1.15rem;
+      margin-left: 3px;
+    }
+
+    .metric-label {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      margin-top: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* --------------------------------------------------------------------------
+       6. Section Base
+       -------------------------------------------------------------------------- */
+    .section {
+      padding-top: clamp(4rem, 7vw, 6.25rem);
+      padding-bottom: clamp(4rem, 7vw, 6.25rem);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .section-alt {
+      background-color: var(--bg-secondary);
+    }
+
+    .section-header {
+      margin-bottom: 3rem;
+      max-width: 760px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      font-weight: 500;
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 0.85rem;
+      line-height: 1.2;
+    }
+
+    .section-subtitle {
+      font-size: 1.0625rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* --------------------------------------------------------------------------
+       7. Honors & Achievements Grid
+       -------------------------------------------------------------------------- */
+    .honors-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+    @media (min-width: 860px) {
+      .honors-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .honor-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem 2rem;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: all var(--transition-normal);
+    }
+    .honor-card:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .honor-card.featured-honor {
+      border-color: var(--accent-border);
+      background: linear-gradient(160deg, var(--bg-card), rgba(226, 183, 116, 0.05));
+    }
+
+    .honor-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      align-self: flex-start;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-full);
+      background-color: var(--accent-muted);
+      border: 1px solid var(--accent-border);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .honor-org {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .honor-title {
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      margin-bottom: 0.85rem;
+      line-height: 1.3;
+    }
+
+    .honor-desc {
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .tag-badge {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: var(--radius-xs);
+      background-color: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      color: var(--text-muted);
+    }
+
+    .honor-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 1.25rem;
+    }
+
+    /* --------------------------------------------------------------------------
+       8. Mindset & Focus
+       -------------------------------------------------------------------------- */
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 680px) {
+      .philosophy-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .philosophy-card {
+      padding: 2.25rem;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+    }
+    .philosophy-number {
+      font-family: var(--font-serif);
+      font-size: 2.25rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+    .philosophy-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+    }
+    .philosophy-desc {
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* --------------------------------------------------------------------------
+       9. Academics & Timeline
+       -------------------------------------------------------------------------- */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+      position: relative;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      left: 12px;
+      width: 1px;
+      background-color: var(--border-subtle);
+    }
+    .timeline-entry {
+      position: relative;
+      padding-left: 3.5rem;
+    }
+    .timeline-dot {
+      position: absolute;
+      left: 7px;
+      top: 6px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background-color: var(--bg-primary);
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 0 4px var(--bg-primary);
+    }
+    .timeline-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+    }
+    .timeline-header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    @media (min-width: 640px) {
+      .timeline-header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+    }
+    .timeline-role {
+      font-size: 1.1875rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .timeline-company {
+      font-size: 0.9375rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .timeline-period {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background-color: var(--badge-bg);
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--badge-border);
+      align-self: flex-start;
+    }
+    .timeline-desc {
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+    }
+    .timeline-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    /* --------------------------------------------------------------------------
+       10. Projects (GitHub)
+       -------------------------------------------------------------------------- */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 680px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .projects-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.85rem;
+      transition: all var(--transition-normal);
+    }
+    .project-card:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+    .project-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-muted);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+    }
+    .project-name {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.6rem;
+      word-break: break-word;
+    }
+    .project-desc {
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 1.1rem;
+    }
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--accent);
+    }
+    .project-link:hover { color: var(--accent-hover); }
+    .projects-more { margin-top: 2.5rem; text-align: center; }
+
+    /* --------------------------------------------------------------------------
+       11. Contact & Footer
+       -------------------------------------------------------------------------- */
+    .contact-card {
+      background: linear-gradient(160deg, var(--bg-card), var(--accent-muted));
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-xl);
+      padding: clamp(2.25rem, 5vw, 3.5rem);
+      text-align: center;
+    }
+    .contact-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+    .contact-sub {
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin: 0 auto 2rem;
+    }
+    .contact-email {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+      color: var(--accent);
+      border-bottom: 1px dashed var(--accent-border);
+      padding-bottom: 0.2rem;
+      margin-bottom: 2rem;
+      word-break: break-all;
+    }
+    .contact-email:hover { color: var(--accent-hover); border-bottom-style: solid; }
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 2rem 0;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .footer-links { display: flex; gap: 1.25rem; }
+    .footer-links a:hover { color: var(--accent); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* --------------------------------------------------------------------------
+       12. Version 2 additions: About, project details, focus, editor
+       -------------------------------------------------------------------------- */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: var(--radius-xs);
+    }
+    .btn:focus-visible, .icon-btn:focus-visible { border-radius: var(--radius-full); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    @media (min-width: 860px) { .about-grid { grid-template-columns: 1fr 2fr; gap: 4rem; } }
+    .about-text p {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin-bottom: 1.1rem;
+      max-width: 680px;
+    }
+    .about-text p:first-child { color: var(--text-primary); }
+
+    .project-status {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--badge-border);
+      color: var(--text-muted);
+    }
+    .project-status.live { color: #10b981; border-color: rgba(16,185,129,0.35); }
+    .project-status.progress { color: var(--accent); border-color: var(--accent-border); }
+    .project-label {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+    .project-block { margin-bottom: 1rem; }
+    .project-block p { font-size: 0.9375rem; color: var(--text-secondary); line-height: 1.6; }
+    .project-body { flex-grow: 1; margin-bottom: 0.5rem; }
+    .project-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .project-link { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--accent-border); }
+    .project-footer { flex-wrap: wrap; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .projects-grid.two { }
+    @media (min-width: 960px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    a.text-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+    .footer-edit {
+      font: inherit;
+      color: var(--text-muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .footer-edit:hover { color: var(--accent); }
+
+    /* Draft banner */
+    .draft-banner {
+      display: none;
+      position: sticky;
+      top: 70px;
+      z-index: 90;
+      background: var(--accent);
+      color: #121214;
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.6rem var(--container-pad);
+      text-align: center;
+    }
+    .draft-banner.show { display: block; }
+    .draft-banner button { color: #121214; text-decoration: underline; font-weight: 700; margin-left: 0.5rem; }
+
+    /* Editor dialog */
+    .editor {
+      width: min(720px, 100vw - 2rem);
+      max-height: calc(100vh - 2rem);
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-lg);
+    }
+    .editor::backdrop { background: rgba(0,0,0,0.6); }
+    .editor-head {
+      position: sticky; top: 0; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 1.1rem 1.5rem;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .editor-head h2 { font-size: 1.125rem; font-weight: 600; }
+    .editor-body { padding: 1.5rem; }
+    .editor-note {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      background: var(--accent-muted);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.55;
+    }
+    .editor-note strong { color: var(--text-primary); }
+    .editor h3 {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 1.5rem 0 0.75rem;
+    }
+    .field { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 0.9rem; }
+    .field label { font-size: 0.8125rem; color: var(--text-secondary); font-weight: 500; }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+    .field textarea { resize: vertical; min-height: 4.5rem; }
+    .field-row { display: grid; grid-template-columns: 1fr; gap: 0 0.9rem; }
+    @media (min-width: 560px) { .field-row { grid-template-columns: 1fr 1fr; } }
+    .editor-project {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.1rem 0.4rem;
+      margin-bottom: 1rem;
+      background: var(--bg-card);
+    }
+    .editor-project-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+    .editor-project-head strong { font-size: 0.875rem; }
+    .btn-danger { color: #f87171; font-size: 0.8125rem; text-decoration: underline; }
+    .editor-foot {
+      position: sticky; bottom: 0;
+      display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: flex-end;
+      padding: 1rem 1.5rem;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-subtle);
+    }
+    .editor-status { flex: 1 1 100%; font-size: 0.8125rem; color: var(--text-muted); min-height: 1.2em; }
+    @media (min-width: 640px) { .editor-status { flex: 1 1 auto; align-self: center; } }
+  </style>
+  <script id="site-content">
+/*
+  SITE CONTENT: all the text and projects on this page live here.
+  Edit the text inside the quotes below (on GitHub: open index.html, press the pencil, commit),
+  or use "Edit content" at the bottom of the site and download an updated index.html.
+*/
+window.SITE_CONTENT = {
+  "headline": "Hi, I'm Kabeer More. I study Computer Science and pitch startup ideas.",
+  "intro": "First-year Computer Science & Engineering student. Zonal Winner & National Finalist at STEMPreneur (IIT Delhi) and winner of the startup pitching competition at YEB, BITS Pilani.",
+  "about": [
+    "I'm a first-year Computer Science & Engineering student at Ajeenkya DY Patil University.",
+    "I enjoy turning ideas into pitches. I was a zonal winner and national finalist at STEMPreneur (IIT Delhi) and won the startup pitching competition at YEB, BITS Pilani.",
+    "Right now I'm learning the basics of programming and Git, and this website is one of my first projects."
+  ],
+  "honors": [
+    {
+      "badge": "National Finalist",
+      "org": "IIT Delhi",
+      "title": "STEMPreneur: Zonal Winner & National Finalist",
+      "description": "Won at the zonal round and went on to compete as a national finalist.",
+      "tags": [
+        "Entrepreneurship",
+        "STEM",
+        "Pitching"
+      ],
+      "featured": true
+    },
+    {
+      "badge": "Winner",
+      "org": "BITS Pilani",
+      "title": "YEB: Startup Pitching Competition Winner",
+      "description": "YEB is a week-long entrepreneurship and STEM bootcamp at BITS Pilani for students from across India. I won its startup pitching competition.",
+      "tags": [
+        "Bootcamp",
+        "Startups",
+        "Pitching"
+      ],
+      "featured": true
+    },
+    {
+      "badge": "Bootcamp",
+      "org": "IIT Delhi",
+      "title": "YCB: One-Week Entrepreneurship & STEM Bootcamp",
+      "description": "Took part in a week-long bootcamp at IIT Delhi with students from across India, getting interactive, hands-on experience of entrepreneurship and STEM.",
+      "tags": [
+        "Entrepreneurship",
+        "STEM",
+        "Hands-on"
+      ],
+      "featured": false
+    }
+  ],
+  "projects": [
+    {
+      "title": "Personal portfolio",
+      "status": "Live",
+      "problem": "I needed one place where mentors and recruiters can quickly see who I am and what I've done.",
+      "whatIDid": "Built it with an AI coding assistant, then checked every claim, tested it on a phone and with only the keyboard, and added a content editor so I can update it without touching HTML. Deployed on Vercel.",
+      "links": [
+        {
+          "label": "Live site",
+          "url": "https://portfolio-8skv.vercel.app/"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/kabeermore15/portfolio"
+        }
+      ],
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Vercel"
+      ]
+    },
+    {
+      "title": "git-flight-rules",
+      "status": "Learning",
+      "problem": "A community guide on what to do when things go wrong in Git.",
+      "whatIDid": "Forked it as a reference while learning version control.",
+      "links": [
+        {
+          "label": "View fork",
+          "url": "https://github.com/kabeermore15/git-flight-rules"
+        }
+      ],
+      "tags": [
+        "Git",
+        "Fork"
+      ]
+    }
+  ],
+  "education": {
+    "degree": "B.Tech, Computer Science & Engineering",
+    "school": "Ajeenkya DY Patil University",
+    "period": "2026 – Present",
+    "description": "First-year undergraduate building foundations in programming and software development."
+  },
+  "email": "e26b07f1008@adypu.edu.in",
+  "github": "https://github.com/kabeermore15"
+};
+</script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- ===================== Header ===================== -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="#top" class="brand-monogram" aria-label="Kabeer Prashant More, back to top">
+        <span class="monogram-box" aria-hidden="true">K</span>
+        <span class="brand-name">Kabeer More</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#projects">Projects</a></li>
+          <li><a class="nav-link" href="#honors">Honors</a></li>
+          <li><a class="nav-link" href="#education">Education</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" aria-label="Switch between light and dark theme">
+          <svg class="sun-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="moon-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm header-cta">Email me</a>
+        <button class="icon-btn mobile-menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span class="hamburger-bar"></span><span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav-drawer" id="mobile-nav" aria-label="Mobile">
+      <ul class="mobile-nav-list">
+        <li><a class="nav-link" href="#about">About</a></li>
+        <li><a class="nav-link" href="#projects">Projects</a></li>
+        <li><a class="nav-link" href="#honors">Honors</a></li>
+        <li><a class="nav-link" href="#education">Education</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="draft-banner" id="draft-banner" role="status">
+    You're seeing a draft saved only in this browser. Other visitors still see the published version.
+    <button type="button" id="banner-edit">Keep editing</button>
+    <button type="button" id="banner-discard">Discard draft</button>
+  </div>
+
+  <main id="main">
+    <!-- ===================== Hero ===================== -->
+    <section class="hero-section" id="top">
+      <div class="content-container">
+        <div class="hero-header-meta">
+          <span class="meta-tag"><span class="meta-dot"></span>First-Year CSE Student</span>
+          <span class="meta-clock">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <span><span id="local-time">--:--</span> IST, India</span>
+          </span>
+        </div>
+
+        <h1 class="hero-headline" data-field="headline"></h1>
+        <p class="hero-sublead" data-field="intro"></p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">See my projects</a>
+          <a href="#" class="btn btn-secondary" data-email-link>Email me</a>
+          <a href="#" class="btn btn-ghost" data-github-link target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== About ===================== -->
+    <section class="section section-alt" id="about">
+      <div class="content-container about-grid">
+        <div>
+          <p class="section-kicker">01 / About</p>
+          <h2 class="section-title">About me</h2>
+        </div>
+        <div class="about-text" id="about-text"></div>
+      </div>
+    </section>
+
+    <!-- ===================== Projects ===================== -->
+    <section class="section" id="projects">
+      <div class="content-container">
+        <div class="section-header">
+          <p class="section-kicker">02 / Projects</p>
+          <h2 class="section-title">Projects</h2>
+          <p class="section-subtitle">What I've built or am learning from, and what my part was in each.</p>
+        </div>
+        <div class="projects-grid" id="projects-grid"></div>
+        <div class="projects-more">
+          <a href="#" data-github-link target="_blank" rel="noopener" class="btn btn-secondary">All my repositories on GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Honors ===================== -->
+    <section class="section section-alt" id="honors">
+      <div class="content-container">
+        <div class="section-header">
+          <p class="section-kicker">03 / Honors</p>
+          <h2 class="section-title">Honors &amp; competitions</h2>
+        </div>
+        <div class="honors-grid" id="honors-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== Education ===================== -->
+    <section class="section" id="education">
+      <div class="content-container">
+        <div class="section-header">
+          <p class="section-kicker">04 / Education</p>
+          <h2 class="section-title">Education</h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline-entry">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="timeline-role" data-field="education.degree"></h3>
+                  <p class="timeline-company" data-field="education.school"></p>
+                </div>
+                <span class="timeline-period" data-field="education.period"></span>
+              </div>
+              <p class="timeline-desc" data-field="education.description"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Contact ===================== -->
+    <section class="section section-alt" id="contact">
+      <div class="content-container">
+        <div class="contact-card">
+          <p class="section-kicker">05 / Contact</p>
+          <h2 class="contact-title">Get in touch</h2>
+          <p class="contact-sub">The best way to reach me is by email.</p>
+          <a class="contact-email" href="#" data-email-link data-email-text></a>
+          <div class="contact-actions">
+            <a href="#" class="btn btn-primary" data-email-link>Send an email</a>
+            <button type="button" class="btn btn-secondary" id="copy-email">Copy email address</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="content-container footer-inner">
+      <span>© <span id="year">2026</span> Kabeer Prashant More</span>
+      <div class="footer-links">
+        <a href="#" data-email-link>Email</a>
+        <a href="#" data-github-link target="_blank" rel="noopener">GitHub</a>
+        <button type="button" class="footer-edit" id="open-editor">Edit content</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== Content editor ===================== -->
+  <dialog class="editor" id="editor" aria-labelledby="editor-title">
+    <div class="editor-head">
+      <h2 id="editor-title">Edit content</h2>
+      <button type="button" class="icon-btn" id="close-editor" aria-label="Close editor">✕</button>
+    </div>
+    <div class="editor-body">
+      <p class="editor-note">
+        <strong>Where do changes go?</strong> "Save draft" only saves in <strong>this browser</strong>, so other visitors and your other devices won't see it.
+        To publish for everyone, click <strong>Download index.html</strong>, then upload it to your GitHub repo in place of the old <code>index.html</code>. Vercel updates the live site in about a minute.
+      </p>
+
+      <h3>Intro</h3>
+      <div class="field"><label for="ed-headline">Headline</label><input id="ed-headline" type="text"></div>
+      <div class="field"><label for="ed-intro">Short intro under the headline</label><textarea id="ed-intro" rows="3"></textarea></div>
+
+      <h3>About</h3>
+      <div class="field"><label for="ed-about">About text (leave a blank line between paragraphs)</label><textarea id="ed-about" rows="7"></textarea></div>
+
+      <h3>Projects</h3>
+      <div id="ed-projects"></div>
+      <button type="button" class="btn btn-secondary btn-sm" id="ed-add-project">+ Add project</button>
+    </div>
+    <div class="editor-foot">
+      <span class="editor-status" id="editor-status" role="status"></span>
+      <button type="button" class="btn btn-ghost btn-sm" id="ed-reset">Reset to published</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="ed-save">Save draft</button>
+      <button type="button" class="btn btn-primary btn-sm" id="ed-download">Download index.html</button>
+    </div>
+  </dialog>
+
+  <script>
+  (function () {
+    var ORIGINAL_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    var DRAFT_KEY = 'portfolio-draft-v2';
+    var published = JSON.parse(JSON.stringify(window.SITE_CONTENT || {}));
+    var data = published;
+    var hasDraft = false;
+
+    function store(fn) { try { return fn(); } catch (e) { return null; } }
+    var saved = store(function () { return localStorage.getItem(DRAFT_KEY); });
+    if (saved) {
+      var parsed = store(function () { return JSON.parse(saved); });
+      if (parsed) { data = parsed; hasDraft = true; }
+    }
+
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    }
+    function safeUrl(u) {
+      u = String(u || '').trim();
+      return /^(https?:|mailto:)/i.test(u) ? u : null;
+    }
+    function get(obj, path) {
+      return path.split('.').reduce(function (o, k) { return o ? o[k] : undefined; }, obj);
+    }
+
+    function render() {
+      document.querySelectorAll('[data-field]').forEach(function (n) {
+        n.textContent = get(data, n.getAttribute('data-field')) || '';
+      });
+      var mail = 'mailto:' + (data.email || '');
+      document.querySelectorAll('[data-email-link]').forEach(function (a) { a.href = mail; });
+      document.querySelectorAll('[data-email-text]').forEach(function (a) { a.textContent = data.email || ''; });
+      document.querySelectorAll('[data-github-link]').forEach(function (a) { a.href = safeUrl(data.github) || '#'; });
+
+      var about = document.getElementById('about-text');
+      about.innerHTML = '';
+      (data.about || []).forEach(function (p) { about.appendChild(el('p', null, p)); });
+
+      var hg = document.getElementById('honors-grid');
+      hg.innerHTML = '';
+      (data.honors || []).forEach(function (h) {
+        var c = el('article', 'honor-card' + (h.featured ? ' featured-honor' : ''));
+        c.appendChild(el('span', 'honor-badge', h.badge));
+        c.appendChild(el('p', 'honor-org', h.org));
+        c.appendChild(el('h3', 'honor-title', h.title));
+        c.appendChild(el('p', 'honor-desc', h.description));
+        var t = el('div', 'honor-tags');
+        (h.tags || []).forEach(function (x) { t.appendChild(el('span', 'tag-badge', x)); });
+        c.appendChild(t);
+        hg.appendChild(c);
+      });
+
+      var pg = document.getElementById('projects-grid');
+      pg.innerHTML = '';
+      (data.projects || []).forEach(function (p) {
+        var c = el('article', 'project-card');
+        var top = el('div', 'project-top');
+        top.appendChild(el('h3', 'project-name', p.title));
+        var st = (p.status || '').toLowerCase();
+        top.appendChild(el('span', 'project-status' + (st === 'live' ? ' live' : st === 'in progress' ? ' progress' : ''), p.status));
+        c.appendChild(top);
+        var body = el('div', 'project-body');
+        if (p.problem) {
+          var b1 = el('div', 'project-block');
+          b1.appendChild(el('p', 'project-label', 'What it is'));
+          b1.appendChild(el('p', null, p.problem));
+          body.appendChild(b1);
+        }
+        if (p.whatIDid) {
+          var b2 = el('div', 'project-block');
+          b2.appendChild(el('p', 'project-label', 'What I did'));
+          b2.appendChild(el('p', null, p.whatIDid));
+          body.appendChild(b2);
+        }
+        c.appendChild(body);
+        var f = el('div', 'project-footer');
+        var tags = el('div', 'project-tags');
+        (p.tags || []).forEach(function (x) { tags.appendChild(el('span', 'tag-badge', x)); });
+        f.appendChild(tags);
+        var links = el('div', 'project-links');
+        (p.links || []).forEach(function (l) {
+          var u = safeUrl(l.url);
+          if (!u) return;
+          var a = el('a', 'project-link', (l.label || 'Link') + ' →');
+          a.href = u;
+          if (/^https?:/i.test(u)) { a.target = '_blank'; a.rel = 'noopener'; }
+          links.appendChild(a);
+        });
+        f.appendChild(links);
+        c.appendChild(f);
+        pg.appendChild(c);
+      });
+
+      document.getElementById('draft-banner').classList.toggle('show', hasDraft);
+    }
+
+    // ---------- Editor ----------
+    var dlg = document.getElementById('editor');
+    var status = document.getElementById('editor-status');
+    var projWrap = document.getElementById('ed-projects');
+
+    function field(label, value, opts) {
+      opts = opts || {};
+      var w = el('div', 'field');
+      var id = 'f' + Math.random().toString(36).slice(2, 9);
+      var l = el('label', null, label); l.htmlFor = id;
+      var input;
+      if (opts.type === 'textarea') { input = el('textarea'); input.rows = opts.rows || 3; }
+      else if (opts.type === 'select') {
+        input = el('select');
+        opts.options.forEach(function (o) { var op = el('option', null, o); op.value = o; input.appendChild(op); });
+      } else { input = el('input'); input.type = 'text'; }
+      input.id = id;
+      input.value = value || '';
+      if (opts.name) input.dataset.name = opts.name;
+      w.appendChild(l); w.appendChild(input);
+      return w;
+    }
+
+    function projectEditor(p, i) {
+      var box = el('div', 'editor-project');
+      var head = el('div', 'editor-project-head');
+      head.appendChild(el('strong', null, 'Project ' + (i + 1)));
+      var rm = el('button', 'btn-danger', 'Remove');
+      rm.type = 'button';
+      rm.addEventListener('click', function () { box.remove(); renumber(); });
+      head.appendChild(rm);
+      box.appendChild(head);
+      var row = el('div', 'field-row');
+      row.appendChild(field('Title', p.title, { name: 'title' }));
+      var statuses = ['Live', 'In progress', 'Learning', 'Class assignment'];
+      if (p.status && statuses.indexOf(p.status) < 0) statuses.push(p.status);
+      row.appendChild(field('Status', p.status || 'In progress', { name: 'status', type: 'select', options: statuses }));
+      box.appendChild(row);
+      box.appendChild(field('What it is (the problem or idea)', p.problem, { name: 'problem', type: 'textarea', rows: 2 }));
+      box.appendChild(field('What I did', p.whatIDid, { name: 'whatIDid', type: 'textarea', rows: 3 }));
+      var l = (p.links && p.links[0]) || {};
+      var row2 = el('div', 'field-row');
+      row2.appendChild(field('Link URL (optional, starts with https://)', l.url, { name: 'url' }));
+      row2.appendChild(field('Link label', l.label || (l.url ? '' : 'View project'), { name: 'label' }));
+      box.appendChild(row2);
+      box.appendChild(field('Tags (comma separated)', (p.tags || []).join(', '), { name: 'tags' }));
+      box._extraLinks = (p.links || []).slice(1);
+      return box;
+    }
+    function renumber() {
+      projWrap.querySelectorAll('.editor-project-head strong').forEach(function (s, i) { s.textContent = 'Project ' + (i + 1); });
+    }
+
+    function fillEditor() {
+      document.getElementById('ed-headline').value = data.headline || '';
+      document.getElementById('ed-intro').value = data.intro || '';
+      document.getElementById('ed-about').value = (data.about || []).join('\n\n');
+      projWrap.innerHTML = '';
+      (data.projects || []).forEach(function (p, i) { projWrap.appendChild(projectEditor(p, i)); });
+      status.textContent = hasDraft ? 'Showing your unpublished draft.' : 'Showing the published content.';
+    }
+
+    function readEditor() {
+      var next = JSON.parse(JSON.stringify(data));
+      next.headline = document.getElementById('ed-headline').value.trim();
+      next.intro = document.getElementById('ed-intro').value.trim();
+      next.about = document.getElementById('ed-about').value.split(/\n\s*\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+      var bad = [];
+      next.projects = Array.prototype.map.call(projWrap.querySelectorAll('.editor-project'), function (box) {
+        function v(n) { var x = box.querySelector('[data-name="' + n + '"]'); return x ? x.value.trim() : ''; }
+        var links = [];
+        if (v('url')) {
+          if (!safeUrl(v('url'))) bad.push(v('title') || 'a project');
+          links.push({ label: v('label') || 'View project', url: v('url') });
+        }
+        links = links.concat(box._extraLinks || []);
+        return {
+          title: v('title'), status: v('status'), problem: v('problem'), whatIDid: v('whatIDid'),
+          links: links,
+          tags: v('tags').split(',').map(function (s) { return s.trim(); }).filter(Boolean)
+        };
+      }).filter(function (p) { return p.title; });
+      return { data: next, bad: bad };
+    }
+
+    function openEditor() { fillEditor(); dlg.showModal(); }
+    document.getElementById('open-editor').addEventListener('click', openEditor);
+    document.getElementById('banner-edit').addEventListener('click', openEditor);
+    document.getElementById('close-editor').addEventListener('click', function () { dlg.close(); });
+    document.getElementById('ed-add-project').addEventListener('click', function () {
+      var n = projWrap.children.length;
+      var box = projectEditor({ status: 'In progress' }, n);
+      projWrap.appendChild(box);
+      box.querySelector('input').focus();
+    });
+
+    document.getElementById('ed-save').addEventListener('click', function () {
+      var r = readEditor();
+      if (r.bad.length) { status.textContent = 'Check the link for ' + r.bad.join(', ') + ': it must start with https://'; return; }
+      data = r.data;
+      var ok = store(function () { localStorage.setItem(DRAFT_KEY, JSON.stringify(data)); return true; });
+      hasDraft = true;
+      render();
+      status.textContent = ok ? 'Draft saved in this browser only. Download index.html to publish it.' : 'Your browser blocked saving. Download index.html to keep your changes.';
+    });
+
+    document.getElementById('ed-download').addEventListener('click', function () {
+      var r = readEditor();
+      if (r.bad.length) { status.textContent = 'Check the link for ' + r.bad.join(', ') + ': it must start with https://'; return; }
+      data = r.data;
+      var json = JSON.stringify(data, null, 2).replace(/</g, '\\u003c');
+      var text = ORIGINAL_HTML.replace(/(<script id="site-content">[\s\S]*?window\.SITE_CONTENT = )[\s\S]*?(;\s*<\/script>)/, function (m, a, b) { return a + json + b; });
+      var blob = new Blob([text], { type: 'text/html' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'index.html';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      render();
+      status.textContent = 'Downloaded index.html. Upload it to GitHub to publish for everyone.';
+    });
+
+    function discard() {
+      store(function () { localStorage.removeItem(DRAFT_KEY); });
+      data = JSON.parse(JSON.stringify(published));
+      hasDraft = false;
+      render();
+    }
+    document.getElementById('ed-reset').addEventListener('click', function () {
+      if (!confirm('Throw away your draft and go back to the published content?')) return;
+      discard(); fillEditor();
+    });
+    document.getElementById('banner-discard').addEventListener('click', function () {
+      if (confirm('Throw away your draft and go back to the published content?')) discard();
+    });
+
+    render();
+  })();
+
+  // Theme toggle (remembers your choice)
+  (function () {
+    var root = document.documentElement;
+    try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+    document.getElementById('theme-toggle').addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  })();
+
+  // Mobile menu
+  (function () {
+    var btn = document.getElementById('menu-toggle');
+    var drawer = document.getElementById('mobile-nav');
+    btn.addEventListener('click', function () {
+      var open = drawer.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    drawer.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        drawer.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-label', 'Open menu');
+      });
+    });
+  })();
+
+  // Live IST clock
+  (function () {
+    var el = document.getElementById('local-time');
+    function tick() {
+      el.textContent = new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false });
+    }
+    tick(); setInterval(tick, 30000);
+  })();
+
+  // Copy email
+  document.getElementById('copy-email').addEventListener('click', function () {
+    var b = this;
+    var email = (window.SITE_CONTENT && window.SITE_CONTENT.email) || '';
+    function done(msg) { b.textContent = msg; setTimeout(function () { b.textContent = 'Copy email address'; }, 1800); }
+    if (navigator.clipboard) navigator.clipboard.writeText(email).then(function () { done('Copied!'); }, function () { done(email); });
+    else done(email);
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Highlight active nav link while scrolling
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+    var links = document.querySelectorAll('.site-nav .nav-link');
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          links.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id); });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section[id]').forEach(function (s) { obs.observe(s); });
+  })();
+  </script>
+</body>
+</html>
